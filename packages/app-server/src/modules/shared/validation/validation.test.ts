@@ -14,7 +14,7 @@ describe('validation', () => {
   describe('validateJsonBody', () => {
     describe('validateJsonBody creates a validation middleware that check the request json body against a schema', async () => {
       test('an invalid payload should trigger a 400 error', async () => {
-        const app = new Hono().post('/', validateJsonBody(z.object({ name: z.string({ error: 'The name is required' }) })), (context) => {
+        const app = new Hono().post('/', validateJsonBody(z.object({ name: z.string({ error: issue => issue.input === undefined ? 'The name is required' : undefined }) })), (context) => {
           return context.json({ ok: true });
         });
 
@@ -71,7 +71,7 @@ describe('validation', () => {
   describe('validateQuery', () => {
     describe('validateQuery creates a validation middleware that check the request query parameters against a schema', async () => {
       test('an invalid query should trigger a 400 error', async () => {
-        const app = new Hono().get('/', validateQuery(z.object({ name: z.string({ error: 'The name is required' }) })), (context) => {
+        const app = new Hono().get('/', validateQuery(z.object({ name: z.string({ error: issue => issue.input === undefined ? 'The name is required' : undefined }) })), (context) => {
           return context.json({ ok: true });
         });
 
