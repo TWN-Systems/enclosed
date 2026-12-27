@@ -53,10 +53,7 @@ jobs:
           persist-credentials: false
 
       - name: Setup Node.js, pnpm, and dependencies
-        uses: pnpm/setup@fbda4c85fc2e1e08721cd8763afea8f48d60f024 # v3.0.0
-        with:
-          cache: true
-          require-lockfile: true
+        uses: ./.github/actions/pnpm-setup
 
       - name: Publish @enclosed/crypto to npm
         run: pnpm publish --access public --no-git-checks --provenance
@@ -79,10 +76,7 @@ jobs:
           persist-credentials: false
 
       - name: Setup Node.js, pnpm, and dependencies
-        uses: pnpm/setup@fbda4c85fc2e1e08721cd8763afea8f48d60f024 # v3.0.0
-        with:
-          cache: true
-          require-lockfile: true
+        uses: ./.github/actions/pnpm-setup
 
       - name: Publish @enclosed/lib to npm
         run: pnpm publish --access public --no-git-checks --provenance
@@ -105,10 +99,7 @@ jobs:
           persist-credentials: false
 
       - name: Setup Node.js, pnpm, and dependencies
-        uses: pnpm/setup@fbda4c85fc2e1e08721cd8763afea8f48d60f024 # v3.0.0
-        with:
-          cache: true
-          require-lockfile: true
+        uses: ./.github/actions/pnpm-setup
 
       - name: Publish @enclosed/cli to npm
         run: pnpm publish --access public --no-git-checks --provenance
