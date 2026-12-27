@@ -7,7 +7,7 @@ import {
   transformerDirectives,
   transformerVariantGroup,
 } from 'unocss';
-import presetAnimations from 'unocss-preset-animations';
+import { presetAnimations } from 'unocss-preset-animations';
 import { iconByFileType } from './src/modules/files/files.models';
 
 export default defineConfig({
@@ -21,9 +21,9 @@ export default defineConfig({
     }),
     presetAnimations(),
     presetWebFonts({
-      provider: 'bunny',
+      provider: 'none',
       fonts: {
-        sans: 'Inter:400,500,600,700,800,900',
+        sans: 'Inter',
       },
     }),
     presetIcons({
