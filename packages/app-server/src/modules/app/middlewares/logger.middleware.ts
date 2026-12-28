@@ -14,7 +14,8 @@ export const loggerMiddleware = createMiddleware(async (c, next) => {
     {
       status: c.res.status,
       method: c.req.method,
-      path: c.req.path,
+      // TWN Systems: never put note capability locators in application logs.
+      path: c.req.path.startsWith('/api/notes/') ? '/api/notes/:noteId' : c.req.path,
       routePath: c.req.routePath,
       durationMs,
     },

@@ -3,6 +3,8 @@ import type { Config } from './config/config.types';
 import type { ServerInstanceGenerics } from './server.types';
 import { Hono } from 'hono';
 import { secureHeaders } from 'hono/secure-headers';
+// TWN Systems: optional private Rust notes data plane.
+import { registerEdgeNotesRoutes } from '../notes/edge-notes.routes';
 import { registerNotesRoutes } from '../notes/notes.routes';
 import { authenticationMiddleware } from './auth/auth.middleware';
 import { registerAuthRoutes } from './auth/auth.routes';
@@ -31,6 +33,7 @@ function createServer({ config, storageFactory }: { config?: Config; storageFact
 
   registerAuthRoutes({ app });
   registerConfigRoutes({ app });
+  registerEdgeNotesRoutes({ app });
   registerNotesRoutes({ app });
 
   app.get('/api/ping', context => context.json({ status: 'ok' }));
